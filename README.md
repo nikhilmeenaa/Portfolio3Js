@@ -1,131 +1,26 @@
-# Developer Portfolio
+# nikhilmeena.com
 
-A stunning, modern developer portfolio built with Next.js featuring beautiful animations, parallax effects, and responsive design.
+A one-page record of Nikhil Meena's work, built with [Astro](https://astro.build). It ships static HTML and one small script, which handles the email copy button.
 
-## ✨ Features
-
-- **Modern Design**: Clean, professional layout with beautiful gradients and glass effects
-- **Smooth Animations**: Powered by Framer Motion for buttery smooth transitions
-- **Parallax Effects**: Eye-catching parallax scrolling and floating elements
-- **Responsive**: Fully responsive design that works on all devices
-- **Interactive**: Engaging hover effects and micro-interactions
-- **Performance**: Optimized for speed and SEO
-- **TypeScript**: Built with TypeScript for better development experience
-
-## 🚀 Tech Stack
-
-- **Framework**: Next.js 14
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Language**: TypeScript
-- **Deployment**: Vercel (recommended)
-
-## 🎨 Sections
-
-- **Hero**: Eye-catching introduction with animated text and social links
-- **About**: Personal information and key strengths
-- **Skills**: Interactive skill bars and technology categories
-- **Projects**: Showcase of featured and other projects
-- **Contact**: Contact form and social media links
-
-## 📦 Installation
-
-1. Clone the repository:
+## Run it
 
 ```bash
-git clone <repository-url>
-cd developer-portfolio
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # static site in dist/
 ```
 
-2. Install dependencies:
+## Changing what it says
 
-```bash
-npm install
-```
+All the content is in `src/data/profile.ts`: jobs, apps, side projects, contests, talks and education. The page and the timeline are generated from it.
 
-3. Start the development server:
+- **Jobs:** dates are `"YYYY-MM"`, and `end: null` marks the current role. Durations are counted the way LinkedIn counts them.
+- **App figures:** these come from Google Play. When you update them, also change `playCheckedOn`. The page prints that date next to the table and in the footer.
+- **GitHub heatmap:** this is read from `github.com/users/<githubUser>/contributions` each time the site builds. It needs no token, and it includes private-repo contributions because the profile is set to show them. To refresh it, redeploy. If GitHub can't be reached during a build, the section is left out.
+- **Images:** the photo is `src/assets/nikhil-icpc-amritapuri-2023.jpg` and the app icons are in `src/assets/apps/`. Astro resizes both at build time.
 
-```bash
-npm run dev
-```
+## Design notes
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## 🛠️ Customization
-
-### Personal Information
-
-Update the following files with your personal information:
-
-- `app/layout.tsx` - Update metadata (title, description, etc.)
-- `app/components/Hero.tsx` - Update name, title, and social links
-- `app/components/About.tsx` - Update bio and skills
-- `app/components/Projects.tsx` - Update project information
-- `app/components/Contact.tsx` - Update contact information
-
-### Styling
-
-- Colors and gradients can be customized in `tailwind.config.ts`
-- Custom CSS classes are defined in `app/globals.css`
-- Component-specific styles can be modified in each component file
-
-### Images
-
-Replace placeholder images in the Projects section with your actual project screenshots:
-
-- Update image URLs in `app/components/Projects.tsx`
-- Consider using a CDN or local images for better performance
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Deploy with one click
-
-### Other Platforms
-
-The portfolio can be deployed on any platform that supports Next.js:
-
-- Netlify
-- Railway
-- DigitalOcean App Platform
-- AWS Amplify
-
-## 📱 Mobile Responsiveness
-
-The portfolio is fully responsive and optimized for:
-
-- Mobile phones (320px and up)
-- Tablets (768px and up)
-- Desktop (1024px and up)
-- Large screens (1280px and up)
-
-## 🎯 Performance
-
-- Optimized images and assets
-- Efficient animations with Framer Motion
-- Lazy loading for better performance
-- SEO-friendly structure
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📧 Contact
-
-If you have any questions or suggestions, feel free to reach out:
-
-- Email: your.email@example.com
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
-- GitHub: [Your GitHub](https://github.com/yourusername)
-
----
-
-Made with ❤️ and Next.js
+- **Type:** one family, [Anek Latin](https://fonts.google.com/specimen/Anek+Latin) by Ek Type. The name uses its narrow width (`font-stretch: 75%`) and everything else uses normal width. The font is self-hosted through Fontsource.
+- **Colour:** the page is neutral, and the photo and app icons supply the colour. The one accent is the lanyard blue from the photo. The site is light only and ignores the system dark setting.
+- **The timeline:** this is the only graphic on the page. It puts every role on one axis so the overlaps are visible. The list under it says the same things in words, so the figure is hidden from screen readers.
