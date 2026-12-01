@@ -14,6 +14,14 @@ const totalDuration = (roles: { start: string; end: string | null }[]) =>
   duration(roles[roles.length - 1].start, roles[0].end);
 
 const calendar = await getCalendar(githubUser);
+
+// The intro's "more than N downloads between them", from the table's own Play badges. The badges are floors ("100K+"),
+// so their sum is too; rounded down to the nearest 10,000 so the sentence stays true.
+const downloadsFloor = apps.reduce((sum, app) => {
+  const n = parseFloat(app.downloads);
+  return sum + n * (/M/i.test(app.downloads) ? 1_000_000 : /K/i.test(app.downloads) ? 1_000 : 1);
+}, 0);
+const downloadsBetween = (Math.floor(downloadsFloor / 10_000) * 10_000).toLocaleString('en-US');
 ---
 
 <Base
@@ -38,8 +46,8 @@ const calendar = await getCalendar(githubUser);
       <div class="intro-copy">
         <p class="lede">
           I co-founded <a href={links.martai}>martai</a>. We make Android apps for people who want to spend less time
-          on their phones. Four of them are on Google Play, with more than
-          60,000 downloads between them.
+          on their phones. Four of them are on Google Play, with
+          more than {downloadsBetween} downloads between them.
         </p>
         <p class="lede">
           Before this I was a software engineer at Finarb in Kolkata. In college I did a lot of competitive programming.

@@ -18,7 +18,7 @@ export const links = {
 };
 
 /** The day the Play Store figures below were read. Update it whenever the numbers change. */
-export const playCheckedOn = '2026-11-15';
+export const playCheckedOn = '2026-12-01';
 
 export interface App {
   name: string;
@@ -39,9 +39,9 @@ export const apps: App[] = [
     does: 'Blocks porn in every browser and app, private tabs included, with a lock that stops it being uninstalled on a bad day.',
     play: 'https://play.google.com/store/apps/details?id=com.nofaphelper809',
     icon: stopx,
-    downloads: '50K+',
-    rating: 4.6,
-    reviews: '2.38K',
+    downloads: '100K+',
+    rating: 4.8,
+    reviews: '2.9K',
   },
   {
     name: 'Be Focused',
@@ -49,8 +49,8 @@ export const apps: App[] = [
     play: 'https://play.google.com/store/apps/details?id=com.befocussed809.app',
     icon: befocussed,
     downloads: '10K+',
-    rating: 4.4,
-    reviews: '396',
+    rating: 4.3,
+    reviews: '440',
   },
   {
     name: 'Brainn',
@@ -59,7 +59,7 @@ export const apps: App[] = [
     icon: brainn,
     downloads: '1K+',
     rating: 4.6,
-    reviews: '44',
+    reviews: '90',
   },
   {
     name: 'Kiddo Safe',
@@ -67,8 +67,8 @@ export const apps: App[] = [
     play: 'https://play.google.com/store/apps/details?id=com.kiddosafe.app',
     icon: kiddosafe,
     downloads: '1K+',
-    rating: 4.2,
-    reviews: '9',
+    rating: 4.3,
+    reviews: '12',
   },
 ];
 
